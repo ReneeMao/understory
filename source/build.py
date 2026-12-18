@@ -15,6 +15,14 @@ os.makedirs(os.path.join(OUT, 'skills'), exist_ok=True)
 os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
 
 BRAND = 'Understory'
+
+# Version tag for CSS/JS links, so browsers fetch new files after each change.
+import hashlib
+_HERE = os.path.dirname(os.path.abspath(__file__))
+def _ver(name):
+    with open(os.path.join(_HERE, 'assets', name), 'rb') as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
+CSS_V, JS_V = _ver('styles.css'), _ver('site.js')
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">')
 
@@ -32,7 +40,7 @@ def head(title, desc, root):
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
 {FONTS}
-<link rel="stylesheet" href="{root}assets/styles.css">
+<link rel="stylesheet" href="{root}assets/styles.css?v={CSS_V}">
 </head>'''
 
 
@@ -60,7 +68,7 @@ def footer(root):
     <p class="credit">Skills drawn from Acceptance and Commitment Therapy (ACT), including the work of Dr. Russ Harris, adapted in plain language for our sessions.</p>
   </div>
 </footer>
-<script src="{root}assets/site.js"></script>
+<script src="{root}assets/site.js?v={JS_V}"></script>
 </body>
 </html>'''
 
