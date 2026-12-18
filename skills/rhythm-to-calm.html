@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhythm to Calm · Understory</title>
+<meta name="description" content="Use a beat, a hum or a song to help your body slow down.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css?v=06b5e200">
+</head>
+<body class="skill" style="--accent:#B46A50;--accent-soft:#F5EAE3;--accent-text:#fff">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1F3A2E"/><path d="M20,31 Q31,19 20,8 Q9,19 20,31 Z" fill="#86A789"/><path d="M20,30 L20,12" stroke="#FBF7EF" stroke-width="1.6"/><path d="M20,22 L25,17 M20,26 L15,21" stroke="#FBF7EF" stroke-width="1.4" stroke-linecap="round"/></svg><span>Understory<small>Skills we practise together</small></span></a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="../index.html#skills">All skills</a>
+      <a href="../index.html#how">How to use this</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow"><a href="../index.html#skills">All skills</a> <span aria-hidden="true">/</span> Creative expression</p>
+        <h1>Rhythm to Calm</h1>
+        <ul class="tags" aria-label="Tags"><li class="tag-pill tag-approach">Expressive Arts</li><li class="tag-pill">Body</li><li class="tag-pill">Mindfulness</li></ul>
+        <p class="lede">Our bodies run on rhythm: heartbeat, breath, footsteps. When we listen to a steady beat, the body tends to fall in step with it. Start where you are, then let the beat slow you down.</p>
+        <ul class="meta">
+          <li><b>Time</b>3 to 10 minutes</li>
+          <li><b>Helpful for</b>Feeling wound up, anxious, restless, or flat</li>
+        </ul>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-guide>Walk me through it, step by step</button>
+          <a class="btn btn-ghost" href="#steps">See all steps</a>
+        </div>
+      </div>
+      <figure class="hero-art"><svg class="illus" viewBox="0 0 320 200" role="img" aria-label="Circles getting smaller and slower from left to right" xmlns="http://www.w3.org/2000/svg"><title>Circles getting smaller and slower from left to right</title><defs><filter id="wc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.1 1.05" result="gw"/><feComposite in="gw" in2="d" operator="in" result="gm"/><feBlend in="gm" in2="d" mode="soft-light"/></filter><pattern id="grain" width="5" height="40" patternUnits="userSpaceOnUse"><path d="M1,0 Q2,20 1,40" stroke="#fff" stroke-width=".8" fill="none" opacity=".45"/><path d="M3.5,0 Q2.6,20 3.5,40" stroke="#000" stroke-width=".5" fill="none" opacity=".08"/></pattern></defs><rect width="320" height="200" rx="18" fill="#F5EAE3"/><circle cx="60" cy="96" r="22" fill="#B46A50" opacity="0.90"/><circle cx="110" cy="96" r="19" fill="#B46A50" opacity="0.75"/><circle cx="160" cy="96" r="16" fill="#B46A50" opacity="0.60"/><circle cx="210" cy="96" r="13" fill="#B46A50" opacity="0.45"/><circle cx="260" cy="96" r="10" fill="#B46A50" opacity="0.30"/><text x="160" y="160" font-size="13" fill="#B46A50" font-weight="900" text-anchor="middle" >fast → slow</text></svg></figure>
+    </div>
+  </section>
+
+  <section class="wrap intro">
+    <div class="card-soft">
+      <h2>What it is</h2>
+      <p>Your body naturally syncs with rhythms around it. This is called entrainment. Music therapists use it by matching music to how fast someone’s body is going, then gently slowing it. Your heart rate and breathing often follow. You can do the same with a song, a drum, tapping, humming or swaying.</p>
+    </div>
+    <div class="card-soft">
+      <h2>When to use it</h2>
+      <ul class="ticks"><li>You feel wound up or on edge</li><li>You can’t sit still with a breathing exercise</li><li>You want to shift your mood</li></ul>
+    </div>
+  </section>
+
+
+  <section class="wrap pick-sec" id="beat" aria-labelledby="beat-h">
+    <div class="section-head">
+      <h2 id="beat-h">Slow-down beat</h2>
+      <p class="muted">Tap your knees, hum or sway in time. Use headphones for the sound if you like.</p>
+    </div>
+    <div class="pulse card-soft" data-pulse>
+      <div class="pl-stage"><div class="pl-dot" aria-hidden="true"></div><p class="pl-bpm"><b>–</b> beats a minute</p></div>
+      <div>
+        <label>Start at <select data-pl-start><option value="100">100 (very wound up)</option><option value="90" selected>90 (on edge)</option><option value="80">80 (a bit tense)</option></select></label>
+        <label><input type="checkbox" data-pl-sound> Soft sound</label>
+        <p class="pl-cue muted" aria-live="polite">Pick a starting speed close to how your body feels now. Over three minutes the beat slows to 60.</p>
+        <button type="button" class="btn" data-pl-toggle>Start</button>
+      </div>
+    </div>
+    <p class="love-credit">Ideas from trauma-informed expressive arts therapy, including the work of Dr. Cathy Malchiodi. There’s no right or wrong way to make art here.</p>
+  </section>
+  <section class="wrap" id="steps" aria-labelledby="steps-h">
+    <div class="section-head">
+      <h2 id="steps-h">Step by step</h2>
+      <p class="muted">6 steps. Go at your own pace. It’s fine to come back to a step as many times as you need.</p>
+    </div>
+    <ol class="steps">
+      <li class="step" id="step-1">
+        <figure class="step-art"><svg class="illus" viewBox="0 0 320 200" role="img" aria-label="An anxious drop with a heart" xmlns="http://www.w3.org/2000/svg"><title>An anxious drop with a heart</title><defs><filter id="wc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.1 1.05" result="gw"/><feComposite in="gw" in2="d" operator="in" result="gm"/><feBlend in="gm" in2="d" mode="soft-light"/></filter><pattern id="grain" width="5" height="40" patternUnits="userSpaceOnUse"><path d="M1,0 Q2,20 1,40" stroke="#fff" stroke-width=".8" fill="none" opacity=".45"/><path d="M3.5,0 Q2.6,20 3.5,40" stroke="#000" stroke-width=".5" fill="none" opacity=".08"/></pattern></defs><rect width="320" height="200" rx="18" fill="#F5EAE3"/><g transform="translate(100,186) scale(0.86)"><ellipse cx="0" cy="1" rx="30" ry="3.2" fill="#000" opacity=".08"/><g filter="url(#wc)"><path d="M0,-112 C10,-94 44,-74 44,-42 C44,-13 25,0 0,0 C-25,0 -44,-13 -44,-42 C-44,-74 -10,-94 0,-112 Z" fill="#AE92DA" stroke="#8A6CC0" stroke-width="3" stroke-linejoin="round"/><path d="M0,-112 C10,-94 44,-74 44,-42 C44,-13 25,0 0,0 C-25,0 -44,-13 -44,-42 C-44,-74 -10,-94 0,-112 Z" fill="url(#grain)" opacity=".5"/></g><g transform="translate(0,-34) scale(1.3) translate(0,34)"><ellipse cx="-25" cy="-30" rx="6" ry="3.8" fill="#E3D3F5" opacity=".95"/><ellipse cx="25" cy="-30" rx="6" ry="3.8" fill="#E3D3F5" opacity=".95"/><ellipse cx="-12" cy="-40" rx="5.6" ry="6.4" fill="#fff"/><circle cx="-11" cy="-41.6" r="4.0" fill="#3A2766"/><circle cx="-9.6" cy="-43.2" r="1.4" fill="#fff"/><circle cx="-12.4" cy="-40.0" r=".7" fill="#fff"/><ellipse cx="12" cy="-40" rx="5.6" ry="6.4" fill="#fff"/><circle cx="13" cy="-41.6" r="4.0" fill="#3A2766"/><circle cx="14.4" cy="-43.2" r="1.4" fill="#fff"/><circle cx="11.6" cy="-40.0" r=".7" fill="#fff"/><path d="M-18,-48 L-7,-52 M7,-52 L18,-48" stroke="#3A2766" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-12,-26 Q-8,-30 -4,-26 Q0,-22 4,-26 Q8,-30 12,-26" stroke="#3A2766" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M-42,-40 Q-26.0,-25.0 -10,-16" stroke="#3A2766" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-10,-16 l4.13,-0.78" stroke="#3A2766" stroke-width="1.9" stroke-linecap="round"/><path d="M-10,-16 l3.66,2.06" stroke="#3A2766" stroke-width="1.9" stroke-linecap="round"/><path d="M-10,-16 l1.47,3.93" stroke="#3A2766" stroke-width="1.9" stroke-linecap="round"/><path d="M42,-40 Q26.0,-25.0 10,-16" stroke="#3A2766" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M10,-16 l-1.47,3.93" stroke="#3A2766" stroke-width="1.9" stroke-linecap="round"/><path d="M10,-16 l-3.66,2.06" stroke="#3A2766" stroke-width="1.9" stroke-linecap="round"/><path d="M10,-16 l-4.13,-0.78" stroke="#3A2766" stroke-width="1.9" stroke-linecap="round"/></g><path transform="translate(232,80) scale(1.2)" d="M0,10 C-14,0 -22,-8 -16,-17 C-11,-24 -3,-22 0,-15 C3,-22 11,-24 16,-17 C22,-8 14,0 0,10 Z" fill="#B46A50"/><text x="232" y="140" font-size="13" fill="#B46A50" font-weight="800" text-anchor="middle" >fast?</text></svg></figure>
+        <div class="step-body">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3><span class="sr-only">Step 1: </span>Notice your rhythm</h3>
+          <p>Is your body going fast or slow right now? Feel your heartbeat or your breath for a moment. No need to change it yet.</p>
+          
+        </div>
+      </li>
+      <li class="step" id="step-2">
+        <figure class="step-art"><svg class="illus" viewBox="0 0 320 200" role="img" aria-label="A dancing drop with sound bars" xmlns="http://www.w3.org/2000/svg"><title>A dancing drop with sound bars</title><defs><filter id="wc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.1 1.05" result="gw"/><feComposite in="gw" in2="d" operator="in" result="gm"/><feBlend in="gm" in2="d" mode="soft-light"/></filter><pattern id="grain" width="5" height="40" patternUnits="userSpaceOnUse"><path d="M1,0 Q2,20 1,40" stroke="#fff" stroke-width=".8" fill="none" opacity=".45"/><path d="M3.5,0 Q2.6,20 3.5,40" stroke="#000" stroke-width=".5" fill="none" opacity=".08"/></pattern></defs><rect width="320" height="200" rx="18" fill="#F5EAE3"/><g transform="translate(110,186) scale(0.9)"><ellipse cx="0" cy="1" rx="30" ry="3.2" fill="#000" opacity=".08"/><path d="M-42,-40 Q-48.0,-64.0 -54,-94" stroke="#3F4A28" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-54,-94 l-3.28,-2.62" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/><path d="M-54,-94 l-0.82,-4.12" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/><path d="M-54,-94 l2.02,-3.68" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/><path d="M42,-40 Q48.0,-64.0 54,-94" stroke="#3F4A28" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M54,-94 l-2.02,-3.68" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/><path d="M54,-94 l0.82,-4.12" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/><path d="M54,-94 l3.28,-2.62" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/><g filter="url(#wc)"><path d="M0,-112 C10,-94 44,-74 44,-42 C44,-13 25,0 0,0 C-25,0 -44,-13 -44,-42 C-44,-74 -10,-94 0,-112 Z" fill="#A9B486" stroke="#7D8A57" stroke-width="3" stroke-linejoin="round"/><path d="M0,-112 C10,-94 44,-74 44,-42 C44,-13 25,0 0,0 C-25,0 -44,-13 -44,-42 C-44,-74 -10,-94 0,-112 Z" fill="url(#grain)" opacity=".5"/></g><g transform="translate(0,-34) scale(1.3) translate(0,34)"><ellipse cx="-25" cy="-30" rx="6" ry="3.8" fill="#F3EBC2" opacity=".95"/><ellipse cx="25" cy="-30" rx="6" ry="3.8" fill="#F3EBC2" opacity=".95"/><path d="M-17,-38 Q-12,-45 -7,-38 M7,-38 Q12,-45 17,-38" stroke="#3F4A28" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-7,-30 L7,-30 Q6,-20 0,-20 Q-6,-20 -7,-30 Z" fill="#fff" stroke="#3F4A28" stroke-width="2.2" stroke-linejoin="round"/></g></g><rect x="196" y="90" width="10" height="30" rx="4" fill="#B46A50"/><rect x="214" y="68" width="10" height="52" rx="4" fill="#B46A50"/><rect x="232" y="80" width="10" height="40" rx="4" fill="#B46A50"/><rect x="250" y="56" width="10" height="64" rx="4" fill="#B46A50"/><rect x="268" y="76" width="10" height="44" rx="4" fill="#B46A50"/></svg></figure>
+        <div class="step-body">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3><span class="sr-only">Step 2: </span>Match it first</h3>
+          <p>Start with a beat or song that matches how you feel, not the calm you wish you felt. If you’re wound up, start a bit upbeat.</p>
+          
+        </div>
+      </li>
+      <li class="step" id="step-3">
+        <figure class="step-art"><svg class="illus" viewBox="0 0 320 200" role="img" aria-label="A drop drumming on a drum" xmlns="http://www.w3.org/2000/svg"><title>A drop drumming on a drum</title><defs><filter id="wc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.1 1.05" result="gw"/><feComposite in="gw" in2="d" operator="in" result="gm"/><feBlend in="gm" in2="d" mode="soft-light"/></filter><pattern id="grain" width="5" height="40" patternUnits="userSpaceOnUse"><path d="M1,0 Q2,20 1,40" stroke="#fff" stroke-width=".8" fill="none" opacity=".45"/><path d="M3.5,0 Q2.6,20 3.5,40" stroke="#000" stroke-width=".5" fill="none" opacity=".08"/></pattern></defs><rect width="320" height="200" rx="18" fill="#F5EAE3"/><g transform="translate(110,186) scale(0.9)"><ellipse cx="0" cy="1" rx="30" ry="3.2" fill="#000" opacity=".08"/><path d="M-42,-40 Q-46.0,-24.0 -50,-14" stroke="#3F4A28" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-50,-14 l1.32,3.99" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/><path d="M-50,-14 l-1.56,3.90" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/><path d="M-50,-14 l-3.71,1.98" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/><path d="M42,-40 Q56.0,-40.0 70,-46" stroke="#3F4A28" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M70,-46 l1.89,-3.75" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/><path d="M70,-46 l3.86,-1.65" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/><path d="M70,-46 l4.02,1.22" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/><g filter="url(#wc)"><path d="M16,-110 C8,-92 44,-78 44,-45 C44,-14 25,0 0,0 C-25,0 -44,-13 -44,-41 C-44,-72 -14,-88 16,-110 Z" fill="#A9B486" stroke="#7D8A57" stroke-width="3" stroke-linejoin="round"/><path d="M16,-110 C8,-92 44,-78 44,-45 C44,-14 25,0 0,0 C-25,0 -44,-13 -44,-41 C-44,-72 -14,-88 16,-110 Z" fill="url(#grain)" opacity=".5"/></g><g transform="translate(0,-34) scale(1.3) translate(0,34)"><ellipse cx="-25" cy="-30" rx="6" ry="3.8" fill="#F3EBC2" opacity=".95"/><ellipse cx="25" cy="-30" rx="6" ry="3.8" fill="#F3EBC2" opacity=".95"/><path d="M-17,-38 Q-12,-43 -7,-38 M7,-39 Q12,-44 17,-39" stroke="#3F4A28" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="0" cy="-27" rx="3" ry="2.4" stroke="#3F4A28" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g><ellipse cx="236" cy="142" rx="44" ry="14" fill="#B46A50"/><rect x="192" y="142" width="88" height="34" fill="#B46A50" opacity=".7"/><ellipse cx="236" cy="142" rx="44" ry="14" fill="#F3D9C9"/></svg></figure>
+        <div class="step-body">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3><span class="sr-only">Step 3: </span>Tap, drum or sway along</h3>
+          <p>Tap on your knees, drum on a table, or sway. Moving with the beat helps your body join in.</p>
+          
+        </div>
+      </li>
+      <li class="step" id="step-4">
+        <figure class="step-art"><svg class="illus" viewBox="0 0 320 200" role="img" aria-label="Circles slowing down" xmlns="http://www.w3.org/2000/svg"><title>Circles slowing down</title><defs><filter id="wc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.1 1.05" result="gw"/><feComposite in="gw" in2="d" operator="in" result="gm"/><feBlend in="gm" in2="d" mode="soft-light"/></filter><pattern id="grain" width="5" height="40" patternUnits="userSpaceOnUse"><path d="M1,0 Q2,20 1,40" stroke="#fff" stroke-width=".8" fill="none" opacity=".45"/><path d="M3.5,0 Q2.6,20 3.5,40" stroke="#000" stroke-width=".5" fill="none" opacity=".08"/></pattern></defs><rect width="320" height="200" rx="18" fill="#F5EAE3"/><circle cx="60" cy="96" r="22" fill="#B46A50" opacity="0.90"/><circle cx="110" cy="96" r="19" fill="#B46A50" opacity="0.75"/><circle cx="160" cy="96" r="16" fill="#B46A50" opacity="0.60"/><circle cx="210" cy="96" r="13" fill="#B46A50" opacity="0.45"/><circle cx="260" cy="96" r="10" fill="#B46A50" opacity="0.30"/></svg></figure>
+        <div class="step-body">
+          <span class="step-num" aria-hidden="true">4</span>
+          <h3><span class="sr-only">Step 4: </span>Let the beat slow down</h3>
+          <p>Switch to slower songs, or use the slow-down beat below. It starts near your speed and gently slows to 60 beats a minute.</p>
+          
+        </div>
+      </li>
+      <li class="step" id="step-5">
+        <figure class="step-art"><svg class="illus" viewBox="0 0 320 200" role="img" aria-label="A calm drop humming" xmlns="http://www.w3.org/2000/svg"><title>A calm drop humming</title><defs><filter id="wc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.1 1.05" result="gw"/><feComposite in="gw" in2="d" operator="in" result="gm"/><feBlend in="gm" in2="d" mode="soft-light"/></filter><pattern id="grain" width="5" height="40" patternUnits="userSpaceOnUse"><path d="M1,0 Q2,20 1,40" stroke="#fff" stroke-width=".8" fill="none" opacity=".45"/><path d="M3.5,0 Q2.6,20 3.5,40" stroke="#000" stroke-width=".5" fill="none" opacity=".08"/></pattern></defs><rect width="320" height="200" rx="18" fill="#F5EAE3"/><g transform="translate(110,186) scale(0.9)"><ellipse cx="0" cy="1" rx="30" ry="3.2" fill="#000" opacity=".08"/><g filter="url(#wc)"><path d="M0,-112 C10,-94 44,-74 44,-42 C44,-13 25,0 0,0 C-25,0 -44,-13 -44,-42 C-44,-74 -10,-94 0,-112 Z" fill="#A9B486" stroke="#7D8A57" stroke-width="3" stroke-linejoin="round"/><path d="M0,-112 C10,-94 44,-74 44,-42 C44,-13 25,0 0,0 C-25,0 -44,-13 -44,-42 C-44,-74 -10,-94 0,-112 Z" fill="url(#grain)" opacity=".5"/></g><g transform="translate(0,-34) scale(1.3) translate(0,34)"><ellipse cx="-25" cy="-30" rx="6" ry="3.8" fill="#F3EBC2" opacity=".95"/><ellipse cx="25" cy="-30" rx="6" ry="3.8" fill="#F3EBC2" opacity=".95"/><path d="M-18,-40 Q-12,-35 -6,-40 M6,-40 Q12,-35 18,-40" stroke="#3F4A28" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-6,-28 Q0,-23 6,-28" stroke="#3F4A28" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M-40,-18 Q-33.0,-8.0 -26,-4" stroke="#3F4A28" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-26,-4 l4.13,-0.76" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/><path d="M-26,-4 l3.65,2.08" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/><path d="M-26,-4 l1.45,3.94" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/><path d="M40,-18 Q33.0,-8.0 26,-4" stroke="#3F4A28" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M26,-4 l-1.45,3.94" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/><path d="M26,-4 l-3.65,2.08" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/><path d="M26,-4 l-4.13,-0.76" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/></g><text x="212" y="80" font-size="30" fill="#B46A50" font-weight="800" text-anchor="middle" >♪</text><text x="250" y="110" font-size="26" fill="#B46A50" font-weight="800" text-anchor="middle" >♫</text><text x="226" y="140" font-size="13" fill="#B46A50" font-weight="800" text-anchor="middle" >mmm…</text></svg></figure>
+        <div class="step-body">
+          <span class="step-num" aria-hidden="true">5</span>
+          <h3><span class="sr-only">Step 5: </span>Hum or sing</h3>
+          <p>Humming and singing naturally lengthen your out-breath, which helps the body relax. Try a slow hum on each breath out.</p>
+          
+        </div>
+      </li>
+      <li class="step" id="step-6">
+        <figure class="step-art"><svg class="illus" viewBox="0 0 320 200" role="img" aria-label="A drop with headphones" xmlns="http://www.w3.org/2000/svg"><title>A drop with headphones</title><defs><filter id="wc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.1 1.05" result="gw"/><feComposite in="gw" in2="d" operator="in" result="gm"/><feBlend in="gm" in2="d" mode="soft-light"/></filter><pattern id="grain" width="5" height="40" patternUnits="userSpaceOnUse"><path d="M1,0 Q2,20 1,40" stroke="#fff" stroke-width=".8" fill="none" opacity=".45"/><path d="M3.5,0 Q2.6,20 3.5,40" stroke="#000" stroke-width=".5" fill="none" opacity=".08"/></pattern></defs><rect width="320" height="200" rx="18" fill="#F5EAE3"/><g transform="translate(100,186) scale(0.86)"><ellipse cx="0" cy="1" rx="30" ry="3.2" fill="#000" opacity=".08"/><g filter="url(#wc)"><path d="M16,-110 C8,-92 44,-78 44,-45 C44,-14 25,0 0,0 C-25,0 -44,-13 -44,-41 C-44,-72 -14,-88 16,-110 Z" fill="#A9B486" stroke="#7D8A57" stroke-width="3" stroke-linejoin="round"/><path d="M16,-110 C8,-92 44,-78 44,-45 C44,-14 25,0 0,0 C-25,0 -44,-13 -44,-41 C-44,-72 -14,-88 16,-110 Z" fill="url(#grain)" opacity=".5"/></g><g transform="translate(0,-34) scale(1.3) translate(0,34)"><ellipse cx="-25" cy="-30" rx="6" ry="3.8" fill="#F3EBC2" opacity=".95"/><ellipse cx="25" cy="-30" rx="6" ry="3.8" fill="#F3EBC2" opacity=".95"/><path d="M-17,-38 Q-12,-43 -7,-38 M7,-39 Q12,-44 17,-39" stroke="#3F4A28" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="0" cy="-27" rx="3" ry="2.4" stroke="#3F4A28" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M-42,-40 Q-28.0,-25.0 -14,-16" stroke="#3F4A28" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-14,-16 l4.17,-0.54" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/><path d="M-14,-16 l3.53,2.27" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/><path d="M-14,-16 l1.24,4.01" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/><path d="M42,-40 Q28.0,-25.0 14,-16" stroke="#3F4A28" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M14,-16 l-1.24,4.01" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/><path d="M14,-16 l-3.53,2.27" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/><path d="M14,-16 l-4.17,-0.54" stroke="#3F4A28" stroke-width="1.9" stroke-linecap="round"/></g><g transform="translate(232,90) scale(1.4)"><path d="M-22,4 Q-22,-26 0,-26 Q22,-26 22,4" fill="none" stroke="#7A5C7E" stroke-width="6" stroke-linecap="round"/><rect x="-29" y="-2" width="14" height="22" rx="6" fill="#7A5C7E"/><rect x="15" y="-2" width="14" height="22" rx="6" fill="#7A5C7E"/></g><text x="232" y="160" font-size="12" fill="#B46A50" font-weight="800" text-anchor="middle" >my playlist</text></svg></figure>
+        <div class="step-body">
+          <span class="step-num" aria-hidden="true">6</span>
+          <h3><span class="sr-only">Step 6: </span>Choose your own music</h3>
+          <p>Music that soothes one person can annoy another. Notice which songs help you, and make a short playlist for hard moments.</p>
+          
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap practice">
+    <div class="practice-card together">
+      <p class="tag">In session</p>
+      <h2>Let’s practise together</h2>
+      <p>We can try rhythm in session: tapping, drumming or humming together, and noticing what your body does.</p>
+    </div>
+    <div class="practice-card home">
+      <p class="tag">Between sessions</p>
+      <h2>Take it home</h2>
+      <ul class="checklist"><li><label><input type="checkbox" data-key="rhythm-to-calm-home-0"><span>Make a three-song “slow down” playlist, fast to slow</span></label></li><li><label><input type="checkbox" data-key="rhythm-to-calm-home-1"><span>Tap along for two minutes when you feel wound up</span></label></li><li><label><input type="checkbox" data-key="rhythm-to-calm-home-2"><span>Hum on the out-breath before sleep</span></label></li></ul>
+      <p class="muted small">Ticks are saved on this device only.</p>
+    </div>
+  </section>
+
+<nav class="wrap pager" aria-label="More skills"><a class="pager-link prev" href="doodle-to-settle.html"><span>Previous skill</span>Doodle to Settle</a><a class="pager-link next" href="when-feelings-flood.html"><span>Next skill</span>When Feelings Flood</a></nav>
+</main>
+
+<div class="guide" role="dialog" aria-modal="true" aria-labelledby="guide-title" hidden>
+  <div class="guide-panel">
+    <div class="guide-top">
+      <p class="guide-count" aria-live="polite"></p>
+      <button type="button" class="guide-close" aria-label="Close step-by-step view">×</button>
+    </div>
+    <div class="guide-progress" aria-hidden="true"><span></span></div>
+    <div class="guide-stage"></div>
+    <div class="guide-nav">
+      <button type="button" class="btn btn-ghost" data-prev>Back</button>
+      <button type="button" class="btn btn-primary" data-next>Next step</button>
+    </div>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <a class="brand brand-small" href="../index.html"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1F3A2E"/><path d="M20,31 Q31,19 20,8 Q9,19 20,31 Z" fill="#86A789"/><path d="M20,30 L20,12" stroke="#FBF7EF" stroke-width="1.6"/><path d="M20,22 L25,17 M20,26 L15,21" stroke="#FBF7EF" stroke-width="1.4" stroke-linecap="round"/></svg><span>Understory</span></a>
+      <p>These pages support the work we do together in session. They aren’t a substitute for therapy or emergency care.
+      If you’re in crisis or feel unsafe, contact your local emergency number or crisis line straight away.</p>
+    </div>
+    <p class="credit">Skills drawn from Acceptance and Commitment Therapy (ACT), including the work of Dr. Russ Harris, adapted in plain language for our sessions.</p>
+  </div>
+</footer>
+<script src="../assets/site.js?v=26e4c2eb"></script>
+</body>
+</html>

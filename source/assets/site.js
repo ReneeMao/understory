@@ -460,3 +460,101 @@ document.querySelectorAll('[data-breathe]').forEach(function (root) {
   btn.addEventListener('click', function () { if (timer) { stop(); } else { n = 0; count.textContent = 0; btn.textContent = 'Stop'; phase(true); } });
   pace.addEventListener('change', function () { if (timer) { clearTimeout(timer); phase(true); } });
 });
+
+/* ── Colour your feelings: body map ── */
+document.querySelectorAll('[data-bodymap]').forEach(function (root) {
+  var key = 'understory:bodymap:' + root.dataset.bodymap, state = {}, active = null;
+  try { state = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { state = {}; }
+  var sw = root.querySelectorAll('[data-feel]'), regions = root.querySelectorAll('[data-region]'), legend = root.querySelector('.bm-legend');
+  function nameOf(b) { var i = b.querySelector('input'); return i ? (i.value.trim() || 'My own') : b.dataset.feel; }
+  function colOf(f) { var c = null; sw.forEach(function (b) { if (b.dataset.feel === f) c = b.dataset.col; }); return c; }
+  function render() {
+    regions.forEach(function (r) { var f = state[r.dataset.region]; r.style.fill = f && colOf(f) ? colOf(f) : '#FFFFFF'; });
+    var by = {};
+    Object.keys(state).forEach(function (reg) { (by[state[reg]] = by[state[reg]] || []).push(reg); });
+    legend.innerHTML = '';
+    var any = false;
+    sw.forEach(function (b) {
+      var f = b.dataset.feel; if (!by[f]) return; any = true;
+      var li = document.createElement('li'), dot = document.createElement('span');
+      dot.className = 'bm-dot'; dot.style.background = b.dataset.col;
+      li.appendChild(dot); li.appendChild(document.createTextNode(nameOf(b) + ': ' + by[f].join(', ')));
+      legend.appendChild(li);
+    });
+    if (!any) { var li = document.createElement('li'); li.className = 'muted'; li.textContent = legend.dataset.empty; legend.appendChild(li); }
+    try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {}
+  }
+  sw.forEach(function (b) {
+    b.addEventListener('click', function (ev) {
+      if (ev.target.tagName === 'INPUT') return;
+      active = b.dataset.feel; sw.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+    });
+    var inp = b.querySelector('input');
+    if (inp) {
+      var k2 = key + ':own'; inp.value = localStorage.getItem(k2) || '';
+      inp.addEventListener('focus', function () { b.click(); });
+      inp.addEventListener('input', function () { try { localStorage.setItem(k2, inp.value); } catch (e) {} render(); });
+    }
+  });
+  function paint(r) {
+    if (!active) { root.querySelector('.bm-hint').textContent = 'First choose a feeling colour, then tap the body.'; return; }
+    if (active === 'erase') delete state[r.dataset.region]; else state[r.dataset.region] = active;
+    render();
+  }
+  regions.forEach(function (r) {
+    r.addEventListener('click', function () { paint(r); });
+    r.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); paint(r); } });
+  });
+  root.querySelector('[data-bm-clear]').addEventListener('click', function () { state = {}; render(); });
+  render();
+});
+
+/* ── Doodle pad ── */
+document.querySelectorAll('[data-doodle]').forEach(function (root) {
+  var cv = root.querySelector('canvas'), ctx = cv.getContext('2d'), col = '#3E7C8C', drawing = false, last = null;
+  var size = root.querySelector('[data-size]'), prompt = root.querySelector('.dd-prompt'), prompts = JSON.parse(root.dataset.prompts), pi = -1;
+  function bg() { ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, cv.width, cv.height); }
+  bg();
+  function pos(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height }; }
+  cv.addEventListener('pointerdown', function (e) { drawing = true; last = pos(e); cv.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.fillStyle = col; ctx.arc(last.x, last.y, size.value / 2, 0, 6.3); ctx.fill(); });
+  cv.addEventListener('pointermove', function (e) {
+    if (!drawing) return; var p = pos(e);
+    ctx.strokeStyle = col; ctx.lineWidth = size.value; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p;
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { cv.addEventListener(n, function () { drawing = false; }); });
+  root.querySelectorAll('[data-col]').forEach(function (b) {
+    b.addEventListener('click', function () { col = b.dataset.col; root.querySelectorAll('[data-col]').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); }); });
+  });
+  root.querySelector('[data-dd-prompt]').addEventListener('click', function () { pi = (pi + 1) % prompts.length; prompt.textContent = prompts[pi]; });
+  root.querySelector('[data-dd-clear]').addEventListener('click', bg);
+  root.querySelector('[data-dd-save]').addEventListener('click', function () {
+    var a = document.createElement('a'); a.download = 'my-doodle.png'; a.href = cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove();
+  });
+});
+
+/* ── Slow-down beat ── */
+document.querySelectorAll('[data-pulse]').forEach(function (root) {
+  var dot = root.querySelector('.pl-dot'), btn = root.querySelector('[data-pl-toggle]'), start = root.querySelector('[data-pl-start]');
+  var snd = root.querySelector('[data-pl-sound]'), bpmOut = root.querySelector('.pl-bpm b'), cue = root.querySelector('.pl-cue');
+  var timer = null, t0 = 0, from = 90, ac = null, TARGET = 60, MINS = 3;
+  function tick() {
+    if (snd.checked) {
+      try {
+        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+        var o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = 196;
+        g.gain.setValueAtTime(0.0001, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.12, ac.currentTime + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.25);
+        o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.3);
+      } catch (e) {}
+    }
+    dot.classList.remove('pl-on'); void dot.offsetWidth; dot.classList.add('pl-on');
+  }
+  function beat() {
+    var mins = (Date.now() - t0) / 60000, k = Math.min(1, mins / MINS), bpm = Math.round(from + (TARGET - from) * k);
+    bpmOut.textContent = bpm;
+    cue.textContent = k < 1 ? 'Tap, hum or sway along. Let your body follow as it slows.' : 'You’ve reached a slow, steady beat. Stay here as long as you like.';
+    tick(); timer = setTimeout(beat, 60000 / bpm);
+  }
+  function stop() { clearTimeout(timer); timer = null; btn.textContent = 'Start'; cue.textContent = 'Notice how your body feels now.'; }
+  btn.addEventListener('click', function () { if (timer) { stop(); } else { from = +start.value; t0 = Date.now(); btn.textContent = 'Stop'; beat(); } });
+});

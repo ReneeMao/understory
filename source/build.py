@@ -14,6 +14,8 @@ import act_nd  # noqa: F401  adds the newer ACT for ADHD pages
 import dbt  # noqa: F401  adds the DBT skills pages
 import inner  # noqa: F401  adds the Shame and IFS pages
 import breath  # noqa: F401  adds the belly breathing page
+import cbt  # noqa: F401  adds the CBT skills pages
+import exa  # noqa: F401  adds the Expressive Arts pages
 
 OUT = sys.argv[1]
 os.makedirs(os.path.join(OUT, 'skills'), exist_ok=True)
