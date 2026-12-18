@@ -570,3 +570,22 @@ h1, h2, h3, h4, .brand { color: #2A4B47; }
 .zx { border: 0; background: none; font-size: 1.1rem; cursor: pointer; opacity: .5; }
 @media (max-width: 760px) { .zones-body, .zones-lists { grid-template-columns: 1fr; } }
 @media print { .zones-add { display: none; } }
+
+/* ───────── feel-good boost menu ───────── */
+.happy { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
+.hb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.hb-list label { display: flex; gap: 12px; align-items: center; background: #FBF7EE; border-radius: 16px; padding: 10px 14px; cursor: pointer; }
+.hb-list input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+.hb-txt { flex: 1; display: grid; font-size: .9rem; }
+.hb-txt b { font-size: 1rem; }
+.hb-tags { display: flex; gap: 4px; }
+.hb-tags i { font-style: normal; font-weight: 900; font-size: .75rem; color: #fff; background: var(--c); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; }
+.hb-list label:has(input:checked) { background: var(--accent-soft); outline: 2px solid var(--accent); }
+.hb-side h3 { margin-top: 0; }
+.hb-bar { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: center; margin: 10px 0; font-weight: 800; font-size: .9rem; }
+.hb-bar b { height: 14px; border-radius: 99px; background: #F1ECE4; overflow: hidden; display: block; }
+.hb-bar em { display: block; height: 100%; width: 0; background: var(--c); border-radius: 99px; transition: width .25s ease; }
+.hb-msg { font-weight: 700; margin: 14px 0; }
+.hb-own { display: grid; gap: 6px; font-weight: 800; font-size: .9rem; }
+.hb-own input { font: inherit; padding: 10px 12px; border-radius: 14px; border: 2px solid var(--line); }
+@media (max-width: 760px) { .happy { grid-template-columns: 1fr; } }

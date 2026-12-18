@@ -338,3 +338,37 @@
   });
   render();
 })();
+
+/* ───────── Feel-good boost menu ───────── */
+(function () {
+  var root = document.querySelector('[data-happy]');
+  var dataEl = document.getElementById('happy-data');
+  if (!root || !dataEl) return;
+  var TAGS = JSON.parse(dataEl.textContent);
+  var KEY = 'understory:happy';
+  var st;
+  try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!st || !st.on) st = { on: [], own: '' };
+  var boxes = root.querySelectorAll('input[data-b]'), own = root.querySelector('[data-own]');
+  function render() {
+    var n = { D: 0, O: 0, S: 0, E: 0 };
+    boxes.forEach(function (b) { var i = +b.dataset.b; b.checked = st.on.indexOf(i) > -1; if (b.checked) TAGS[i].split('').forEach(function (c) { n[c]++; }); });
+    var max = Math.max(1, n.D, n.O, n.S, n.E), missing = [];
+    root.querySelectorAll('.hb-bar').forEach(function (bar) { var c = bar.dataset.c; bar.querySelector('em').style.width = (n[c] / max * 100) + '%'; if (!n[c]) missing.push(bar.querySelector('span').textContent); });
+    var msg = '';
+    if (!st.on.length) msg = 'Tick a few ideas to build your menu.';
+    else if (!missing.length) msg = 'Lovely: your menu touches all four.';
+    else msg = 'Nothing yet for ' + missing.join(' and ') + '. Want to add one?';
+    root.querySelector('.hb-msg').textContent = msg;
+    own.value = st.own || '';
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  root.addEventListener('change', function (e) {
+    if (!e.target.dataset.b) return;
+    var i = +e.target.dataset.b, k = st.on.indexOf(i);
+    if (e.target.checked && k < 0) st.on.push(i); else if (!e.target.checked && k > -1) st.on.splice(k, 1);
+    save(); render();
+  });
+  own.addEventListener('input', function () { st.own = own.value; save(); });
+  render();
+})();
