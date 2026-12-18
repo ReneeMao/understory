@@ -443,3 +443,20 @@ document.querySelectorAll('[data-writer]').forEach(function (root) {
   });
   render();
 });
+
+/* ───────── Breathe-along pacer ───────── */
+document.querySelectorAll('[data-breathe]').forEach(function (root) {
+  var circle = root.querySelector('.br-circle'), cue = root.querySelector('.br-cue'), btn = root.querySelector('[data-br-toggle]');
+  var pace = root.querySelector('[data-pace]'), count = root.querySelector('.br-count b');
+  var timer = null, n = 0;
+  function phase(inhale) {
+    var p = pace.value.split(','), secs = +(inhale ? p[0] : p[1]);
+    circle.style.transitionDuration = secs + 's';
+    circle.classList.toggle('br-in', inhale);
+    cue.textContent = inhale ? 'Breathe in through your nose…' : 'Breathe out slowly through pursed lips…';
+    timer = setTimeout(function () { if (!inhale) { n++; count.textContent = n; } phase(!inhale); }, secs * 1000);
+  }
+  function stop() { clearTimeout(timer); timer = null; circle.classList.remove('br-in'); circle.style.transitionDuration = '1s'; cue.textContent = 'Nice work. Breathe normally for a moment.'; btn.textContent = 'Start'; }
+  btn.addEventListener('click', function () { if (timer) { stop(); } else { n = 0; count.textContent = 0; btn.textContent = 'Stop'; phase(true); } });
+  pace.addEventListener('change', function () { if (timer) { clearTimeout(timer); phase(true); } });
+});
