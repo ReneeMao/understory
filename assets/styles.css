@@ -582,9 +582,11 @@ h1, h2, h3, h4, .brand { color: #2A4B47; }
 .hb-tags i { font-style: normal; font-weight: 900; font-size: .75rem; color: #fff; background: var(--c); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; }
 .hb-list label:has(input:checked) { background: var(--accent-soft); outline: 2px solid var(--accent); }
 .hb-side h3 { margin-top: 0; }
-.hb-bar { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: center; margin: 10px 0; font-weight: 800; font-size: .9rem; }
-.hb-bar b { height: 14px; border-radius: 99px; background: #F1ECE4; overflow: hidden; display: block; }
-.hb-bar em { display: block; height: 100%; width: 0; background: var(--c); border-radius: 99px; transition: width .25s ease; }
+.hb-bar { display: grid; grid-template-columns: 96px 1fr 44px; gap: 10px; align-items: center; margin: 10px 0; font-weight: 800; font-size: .9rem; }
+.hb-bar b { height: 14px; display: flex; gap: 3px; }
+.hb-bar em { flex: 1; height: 100%; background: #F1ECE4; border-radius: 99px; transition: background .25s ease, transform .25s ease; }
+.hb-bar em.on { background: var(--c); transform: scaleY(1.15); }
+.hb-bar small { font-size: .8rem; color: var(--muted, #6b7b74); text-align: right; font-variant-numeric: tabular-nums; }
 .hb-msg { font-weight: 700; margin: 14px 0; }
 .hb-own { display: grid; gap: 6px; font-weight: 800; font-size: .9rem; }
 .hb-own input { font: inherit; padding: 10px 12px; border-radius: 14px; border: 2px solid var(--line); }

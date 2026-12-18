@@ -353,8 +353,13 @@
   function render() {
     var n = { D: 0, O: 0, S: 0, E: 0 };
     boxes.forEach(function (b) { var i = +b.dataset.b; b.checked = st.on.indexOf(i) > -1; if (b.checked) TAGS[i].split('').forEach(function (c) { n[c]++; }); });
-    var max = Math.max(1, n.D, n.O, n.S, n.E), missing = [];
-    root.querySelectorAll('.hb-bar').forEach(function (bar) { var c = bar.dataset.c; bar.querySelector('em').style.width = (n[c] / max * 100) + '%'; if (!n[c]) missing.push(bar.querySelector('span').textContent); });
+    var missing = [];
+    root.querySelectorAll('.hb-bar').forEach(function (bar) {
+      var c = bar.dataset.c, segs = bar.querySelectorAll('em');
+      segs.forEach(function (s, j) { s.classList.toggle('on', j < n[c]); });
+      bar.querySelector('small').textContent = n[c] + ' / ' + segs.length;
+      if (!n[c]) missing.push(bar.querySelector('span').textContent);
+    });
     var msg = '';
     if (!st.on.length) msg = 'Tick a few ideas to build your menu.';
     else if (!missing.length) msg = 'Lovely: your menu touches all four.';

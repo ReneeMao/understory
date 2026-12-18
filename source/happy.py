@@ -37,13 +37,13 @@ extra = f'''
   <section class="wrap happy-sec" id="boosts" aria-labelledby="boost-h">
     <div class="section-head">
       <h2 id="boost-h">Make your boost menu</h2>
-      <p class="muted">Tick the things you’d like to try this week. The bars show which feel-good chemicals your menu touches. Your choices stay on this device.</p>
+      <p class="muted">Tick the things you’d like to try this week. Each idea you tick adds a block to every chemical it touches, so the bars build up as your menu grows. Your choices stay on this device.</p>
     </div>
     <div class="happy card-soft" data-happy>
       <ul class="hb-list">{''.join(f'<li><label><input type="checkbox" data-b="{i}"><span class="hb-txt"><b>{n}</b>{d}</span><span class="hb-tags">{"".join(f"<i style=--c:{CH[c][1]} title={CH[c][0]}>{c}</i>" for c in cs)}</span></label></li>' for i, (n, d, cs) in enumerate(BOOSTS))}</ul>
       <div class="hb-side">
         <h3>My menu touches</h3>
-        {''.join(f'<div class="hb-bar" data-c="{k}" style="--c:{v[1]}"><span>{v[0]}</span><b><em></em></b></div>' for k, v in CH.items())}
+        {''.join(f'<div class="hb-bar" data-c="{k}" style="--c:{v[1]}"><span>{v[0]}</span><b>{"".join("<em></em>" for _ in range(sum(k in cs for _, _, cs in BOOSTS)))}</b><small>0</small></div>' for k, v in CH.items())}
         <p class="hb-msg" aria-live="polite"></p>
         <label class="hb-own">My own idea<input type="text" maxlength="60" data-own placeholder="e.g. singing in the car"></label>
       </div>
