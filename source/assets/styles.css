@@ -591,3 +591,23 @@ h1, h2, h3, h4, .brand { color: #2A4B47; }
 .hb-own { display: grid; gap: 6px; font-weight: 800; font-size: .9rem; }
 .hb-own input { font: inherit; padding: 10px 12px; border-radius: 14px; border: 2px solid var(--line); }
 @media (max-width: 760px) { .happy { grid-template-columns: 1fr; } }
+
+/* gaslighting signs */
+.gas { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; align-items: start; }
+.gs-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gs-card { position: relative; display: block; height: 100%; box-sizing: border-box; background: #FBF7EE; border-radius: 18px; padding: 16px 16px 56px; cursor: pointer; transition: background .2s ease; }
+.gs-card input { position: absolute; opacity: 0; pointer-events: none; }
+.gs-body { display: grid; gap: 6px; font-size: .9rem; }
+.gs-body b { font-size: 1.02rem; color: var(--accent); }
+.gs-ex { display: grid; gap: 3px; font-size: .85rem; color: var(--muted, #5f6f68); }
+.gs-ex q { quotes: none; font-style: italic; }
+.gs-tick { position: absolute; left: 16px; bottom: 12px; font-size: .78rem; font-weight: 800; padding: 4px 10px; border-radius: 99px; border: 2px solid var(--accent); color: var(--accent); }
+.gs-card:has(input:checked) { background: var(--accent-soft); outline: 2px solid var(--accent); }
+.gs-card:has(input:checked) .gs-tick { background: var(--accent); color: #fff; }
+.gs-card:has(input:focus-visible) { outline: 3px solid var(--accent); }
+.gs-side { position: sticky; top: 90px; }
+.gs-side h3 { margin-top: 0; }
+.gs-count { font-weight: 800; font-size: 1.1rem; }
+.gs-count b { font-size: 2rem; color: var(--accent); }
+.gs-msg { font-weight: 700; line-height: 1.5; }
+@media (max-width: 760px) { .gas, .gs-list { grid-template-columns: 1fr; } .gs-side { position: static; } }

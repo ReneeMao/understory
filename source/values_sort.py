@@ -49,6 +49,7 @@ VALUES = [
     ('Love', 'Giving and receiving love'),
     ('Loyalty', 'Standing by the people I care about'),
     ('Meaningful work', 'Doing work that feels worthwhile'),
+    ('Morals', 'Living by my sense of right and wrong'),
     ('Nature', 'Spending time in and caring for the natural world'),
     ('Passion', 'Throwing myself into what I love'),
     ('Patience', 'Waiting and going at a calm pace'),

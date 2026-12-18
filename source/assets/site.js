@@ -377,3 +377,21 @@
   own.addEventListener('input', function () { st.own = own.value; save(); });
   render();
 })();
+
+/* ───────── Gaslighting signs check (nothing saved, on purpose) ───────── */
+(function () {
+  var root = document.querySelector('[data-gas]');
+  if (!root) return;
+  var boxes = root.querySelectorAll('input[data-g]');
+  function render() {
+    var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
+    root.querySelector('.gs-count b').textContent = n;
+    var msg = 'Tick any signs you’ve noticed.';
+    if (n === 1 || n === 2) msg = 'Noticing is a good first step. One moment isn’t always gaslighting, so watch for whether it keeps happening.';
+    else if (n >= 3) msg = 'Several signs together can point to a pattern. Your feelings make sense, and it isn’t your fault. This is worth talking through with someone you trust, or with me.';
+    root.querySelector('.gs-msg').textContent = msg;
+  }
+  root.addEventListener('change', render);
+  root.querySelector('[data-gas-clear]').addEventListener('click', function () { boxes.forEach(function (b) { b.checked = false; }); render(); });
+  render();
+})();

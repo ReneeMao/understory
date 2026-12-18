@@ -9,6 +9,7 @@ import love_triangle  # noqa: F401  adds the Triangle of Love page
 import zones  # noqa: F401  adds the Comfort, Stretch and Panic zones page
 import grief  # noqa: F401  adds the grief page
 import happy  # noqa: F401  adds the feel-good chemicals page
+import gaslighting  # noqa: F401  adds the gaslighting warning signs page
 
 OUT = sys.argv[1]
 os.makedirs(os.path.join(OUT, 'skills'), exist_ok=True)
