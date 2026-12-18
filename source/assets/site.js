@@ -558,3 +558,52 @@ document.querySelectorAll('[data-pulse]').forEach(function (root) {
   function stop() { clearTimeout(timer); timer = null; btn.textContent = 'Start'; cue.textContent = 'Notice how your body feels now.'; }
   btn.addEventListener('click', function () { if (timer) { stop(); } else { from = +start.value; t0 = Date.now(); btn.textContent = 'Stop'; beat(); } });
 });
+
+/* ── Importance / confidence rulers ── */
+document.querySelectorAll('[data-ruler]').forEach(function (root) {
+  var key = 'understory:ruler:' + root.dataset.ruler, st = {};
+  try { st = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { st = {}; }
+  var what = root.querySelector('[data-rl-what]');
+  if (st.what) what.value = st.what;
+  var Q = {
+    imp: function (v) { return v === 0 ? 'That’s okay. What would need to happen for it to matter even a little?' : 'Why a ' + v + ' and not a ' + Math.max(0, v - 3) + '? Those are your own reasons. And what might move it to ' + Math.min(10, v + 1) + '?'; },
+    conf: function (v) { return v === 0 ? 'That’s okay. What would help you feel even a little more able?' : 'Why a ' + v + ' and not a ' + Math.max(0, v - 3) + '? What has helped you make a hard change before? What would move it to ' + Math.min(10, v + 1) + '?'; }
+  };
+  function save() { try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) {} }
+  root.querySelectorAll('[data-rl]').forEach(function (r) {
+    var k = r.dataset.rl, out = root.querySelector('[data-rl-out="' + k + '"]'), q = root.querySelector('[data-rl-q="' + k + '"]');
+    if (st[k] != null) r.value = st[k];
+    function upd() { var v = +r.value; out.textContent = v; q.textContent = Q[k](v); st[k] = v; save(); }
+    r.addEventListener('input', upd); upd();
+  });
+  what.addEventListener('input', function () { st.what = what.value; save(); });
+});
+
+/* ── Drawing prompt deck ── */
+document.querySelectorAll('[data-deck]').forEach(function (root) {
+  var P = JSON.parse(root.dataset.prompts), key = 'understory:deck:' + root.dataset.deck, mine = [], cur = -1, order = [];
+  try { mine = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { mine = []; }
+  var n = root.querySelector('.dk-n'), t = root.querySelector('.dk-t'), p = root.querySelector('.dk-p'), q = root.querySelector('.dk-q'), list = root.querySelector('.dk-mine');
+  function shuffle() { order = P.map(function (_, i) { return i; }); for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = order[i]; order[i] = order[j]; order[j] = x; } }
+  function render() {
+    list.innerHTML = '';
+    if (!mine.length) { var e = document.createElement('li'); e.className = 'muted'; e.textContent = list.dataset.empty; list.appendChild(e); }
+    mine.forEach(function (i) {
+      var li = document.createElement('li'), b = document.createElement('b'), x = document.createElement('button');
+      b.textContent = P[i].t; li.appendChild(b); li.appendChild(document.createTextNode(' ' + P[i].p));
+      x.type = 'button'; x.className = 'dk-x'; x.setAttribute('aria-label', 'Remove'); x.textContent = '×';
+      x.addEventListener('click', function () { mine = mine.filter(function (k) { return k !== i; }); save(); });
+      li.appendChild(x); list.appendChild(li);
+    });
+  }
+  function save() { try { localStorage.setItem(key, JSON.stringify(mine)); } catch (e) {} render(); }
+  root.querySelector('[data-dk-next]').addEventListener('click', function () {
+    if (!order.length) shuffle();
+    cur = order.shift();
+    n.textContent = 'Prompt ' + (P.length - order.length) + ' of ' + P.length;
+    t.textContent = P[cur].t; p.textContent = P[cur].p; q.textContent = 'Afterwards: ' + P[cur].q;
+    this.textContent = 'Another prompt';
+  });
+  root.querySelector('[data-dk-save]').addEventListener('click', function () { if (cur >= 0 && mine.indexOf(cur) < 0) { mine.push(cur); save(); } });
+  render();
+});

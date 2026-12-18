@@ -16,6 +16,8 @@ import inner  # noqa: F401  adds the Shame and IFS pages
 import breath  # noqa: F401  adds the belly breathing page
 import cbt  # noqa: F401  adds the CBT skills pages
 import exa  # noqa: F401  adds the Expressive Arts pages
+import more  # noqa: F401  adds pages from the Toolbox playbooks
+import draw  # noqa: F401  adds drawing activities
 
 OUT = sys.argv[1]
 os.makedirs(os.path.join(OUT, 'skills'), exist_ok=True)

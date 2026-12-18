@@ -692,3 +692,26 @@ h1, h2, h3, h4, .brand { color: #2A4B47; }
 .pulse select { font: inherit; padding: 6px 10px; border-radius: 12px; border: 2px solid var(--line); }
 @media (max-width: 760px) { .pulse { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .pl-dot.pl-on { animation: none; } }
+
+/* ── rulers ── */
+.ruler .rl-row { display: block; margin-bottom: 18px; }
+.ruler .rl-row input { display: block; width: 100%; margin-top: 8px; font: inherit; padding: 10px 14px; border-radius: 14px; border: 2px solid var(--line); }
+.rl-scale { margin: 0 0 20px; }
+.rl-scale h3 { margin: 0 0 8px; font-size: 18px; }
+.rl-scale input[type=range] { width: calc(100% - 60px); accent-color: var(--accent); vertical-align: middle; }
+.rl-scale output { display: inline-block; width: 48px; text-align: center; font-weight: 900; font-size: 24px; color: var(--accent); vertical-align: middle; }
+.rl-q { margin: 6px 0 0; color: var(--muted); }
+
+/* ── prompt deck ── */
+.dk-card { background: linear-gradient(135deg, var(--accent-soft), #fff); border-radius: 22px; padding: 26px 28px; margin-bottom: 16px; min-height: 180px; box-shadow: inset 0 0 0 2px var(--line); }
+.dk-n { margin: 0; font-size: 14px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.dk-t { margin: 4px 0 8px; font-size: 26px; color: var(--accent); }
+.dk-p { margin: 0 0 10px; font-size: 19px; }
+.dk-q { margin: 0; color: var(--muted); font-style: italic; }
+.dk-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.dk-mine { padding-left: 0; list-style: none; }
+.dk-mine li { padding: 8px 36px 8px 0; border-bottom: 1px solid var(--line); position: relative; }
+.dk-x { position: absolute; right: 0; top: 6px; border: 0; background: none; font-size: 22px; cursor: pointer; color: var(--muted); }
+.dk-all { margin-top: 14px; }
+.dk-all summary { cursor: pointer; font-weight: 800; }
+.dk-all li { margin: 6px 0; }
