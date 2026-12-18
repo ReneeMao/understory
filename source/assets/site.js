@@ -395,3 +395,51 @@
   root.querySelector('[data-gas-clear]').addEventListener('click', function () { boxes.forEach(function (b) { b.checked = false; }); render(); });
   render();
 })();
+
+/* ───────── Generic pick list ("my list") ───────── */
+document.querySelectorAll('[data-pick]').forEach(function (root) {
+  var KEY = 'understory:pick:' + root.dataset.pick, save = root.dataset.save === '1';
+  var st = null;
+  if (save) { try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} }
+  if (!st || !st.on) st = { on: [], own: '' };
+  var boxes = root.querySelectorAll('input[data-p]'), mine = root.querySelector('.pk-mine'), own = root.querySelector('[data-own]');
+  function store() { if (save) { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} } }
+  function render() {
+    mine.innerHTML = '';
+    boxes.forEach(function (b) {
+      b.checked = st.on.indexOf(+b.dataset.p) > -1;
+      if (b.checked) { var li = document.createElement('li'); li.textContent = b.dataset.name; mine.appendChild(li); }
+    });
+    if (st.own) { var li = document.createElement('li'); li.textContent = st.own; li.className = 'pk-ownli'; mine.appendChild(li); }
+    if (!mine.children.length) { var e = document.createElement('li'); e.className = 'pk-empty'; e.textContent = mine.dataset.empty; mine.appendChild(e); }
+    own.value = st.own || '';
+  }
+  root.addEventListener('change', function (e) {
+    if (!e.target.dataset.p) return;
+    var i = +e.target.dataset.p, k = st.on.indexOf(i);
+    if (e.target.checked && k < 0) st.on.push(i); else if (!e.target.checked && k > -1) st.on.splice(k, 1);
+    store(); render();
+  });
+  own.addEventListener('change', function () { st.own = own.value.trim(); store(); render(); });
+  render();
+});
+
+/* ───────── Generic fill-in writer ───────── */
+document.querySelectorAll('[data-writer]').forEach(function (root) {
+  var KEY = 'understory:write:' + root.dataset.writer, save = root.dataset.save === '1';
+  var st = {};
+  if (save) { try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { st = {}; } }
+  var fields = root.querySelectorAll('[data-w]'), pv = root.querySelector('[data-preview]');
+  function render() {
+    if (!pv) return;
+    var parts = [];
+    fields.forEach(function (f) { if (f.value.trim()) parts.push(f.value.trim()); });
+    pv.textContent = parts.length ? parts.join(pv.dataset.join || ' ') : 'Your words will appear here as you write.';
+    pv.classList.toggle('wr-empty', !parts.length);
+  }
+  fields.forEach(function (f) {
+    f.value = st[f.dataset.w] || '';
+    f.addEventListener('input', function () { st[f.dataset.w] = f.value; if (save) { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} } render(); });
+  });
+  render();
+});

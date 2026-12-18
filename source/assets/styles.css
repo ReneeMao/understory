@@ -611,3 +611,32 @@ h1, h2, h3, h4, .brand { color: #2A4B47; }
 .gs-count b { font-size: 2rem; color: var(--accent); }
 .gs-msg { font-weight: 700; line-height: 1.5; }
 @media (max-width: 760px) { .gas, .gs-list { grid-template-columns: 1fr; } .gs-side { position: static; } }
+
+/* generic pick list + writer */
+.pick { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; align-items: start; }
+.pk-h { margin: 6px 0 8px; font-size: 1rem; color: var(--accent); }
+.pk-h ~ .pk-h { margin-top: 18px; }
+.pk-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pk-list label { display: flex; gap: 12px; align-items: center; background: #FBF7EE; border-radius: 16px; padding: 10px 14px; cursor: pointer; }
+.pk-list input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+.pk-txt { display: grid; font-size: .9rem; }
+.pk-txt b { font-size: 1rem; }
+.pk-list label:has(input:checked) { background: var(--accent-soft); outline: 2px solid var(--accent); }
+.pk-side { position: sticky; top: 90px; display: grid; gap: 12px; }
+.pk-side h3 { margin: 0; }
+.pk-mine { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-weight: 700; }
+.pk-mine .pk-empty { list-style: none; margin-left: -22px; font-weight: 600; color: var(--muted, #5f6f68); }
+.writer { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: start; }
+.wr-rows { display: grid; gap: 12px; }
+.wr-row { display: grid; gap: 6px; }
+.wr-l { display: grid; gap: 2px; }
+.wr-l b { color: var(--accent); }
+.wr-l small { color: var(--muted, #5f6f68); font-size: .85rem; }
+.wr-row textarea { font: inherit; padding: 10px 12px; border-radius: 14px; border: 2px solid var(--line, #E9E1D3); resize: vertical; background: #FFFDF8; }
+.wr-row textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.wr-preview { position: sticky; top: 90px; background: var(--accent-soft); border-radius: 20px; padding: 20px 22px; }
+.wr-preview h3 { margin-top: 0; }
+.wr-preview p { font-size: 1.05rem; line-height: 1.6; font-weight: 700; white-space: pre-line; }
+.wr-preview p.wr-empty { font-weight: 600; color: var(--muted, #5f6f68); }
+@media (max-width: 760px) { .pick, .writer, .pk-list { grid-template-columns: 1fr; } .pk-side, .wr-preview { position: static; } }
+@media print { .pick-sec .pk-main, .pick-sec .hb-own, .pick-sec .btn { display: none; } }

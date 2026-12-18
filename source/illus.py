@@ -570,3 +570,8 @@ def person(x, y, s=1.0, body=None, arms='down', face='calm', skin=None, hair=Non
 def head_only(x, y, s=1.0, face='calm', skin=None, hair=None, body=None):
     """Close-up drop, centred near (x, y)."""
     return f'<g transform="translate({x},{y + 34*s}) scale({s*1.02})">{_drop(body, face, "down")}</g>'
+
+
+def chips(x, y0, gap, words, color=C['ink'], size=11, fill=C['white']):
+    """A vertical stack of chips centred on x."""
+    return ''.join(chip(x, y0 + k * gap, w, fill, color, size) for k, w in enumerate(words))

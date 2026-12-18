@@ -10,6 +10,9 @@ import zones  # noqa: F401  adds the Comfort, Stretch and Panic zones page
 import grief  # noqa: F401  adds the grief page
 import happy  # noqa: F401  adds the feel-good chemicals page
 import gaslighting  # noqa: F401  adds the gaslighting warning signs page
+import act_nd  # noqa: F401  adds the newer ACT for ADHD pages
+import dbt  # noqa: F401  adds the DBT skills pages
+import inner  # noqa: F401  adds the Shame and IFS pages
 
 OUT = sys.argv[1]
 os.makedirs(os.path.join(OUT, 'skills'), exist_ok=True)
